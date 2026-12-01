@@ -1,0 +1,25 @@
+[package]
+name = "github-desktop-rs"
+version = "0.2.0"
+edition = "2024"
+description = "Native Rust reconstruction of GitHub Desktop without Chromium"
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = [
+    "accesskit",
+    "wgpu",
+] }
+egui = { version = "0.31", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.15"
+dirs = "6"
+muda = "0.16"
+notify = { version = "8", default-features = false, features = ["macos_fsevent"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
