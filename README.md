@@ -72,7 +72,7 @@ To open a specific repository from the terminal:
 
 ```bash
 cargo build --release
-APP="dist/GitHub Desktop.app"
+APP="dist/GitHub Desktop-rs.app"
 mkdir -p "$APP/Contents/MacOS"
 cp target/release/github-desktop-rs "$APP/Contents/MacOS/github-desktop-rs"
 cat > "$APP/Contents/Info.plist" << 'EOF'
@@ -82,7 +82,7 @@ cat > "$APP/Contents/Info.plist" << 'EOF'
 <dict>
   <key>CFBundleExecutable</key><string>github-desktop-rs</string>
   <key>CFBundleIdentifier</key><string>com.local.github-desktop-rs</string>
-  <key>CFBundleName</key><string>GitHub Desktop</string>
+  <key>CFBundleName</key><string>GitHub Desktop Rust</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.2.0</string>
   <key>NSHighResolutionCapable</key><true/>
